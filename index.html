@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новостной портал и блог</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Основная лента постов -->
+    <div class="container">
+        <header>
+            <h1>Новостной портал и блог</h1>
+        </header>
+        
+        <div id="postsContainer" class="posts-container">
+            <!-- Посты будут загружаться здесь -->
+        </div>
+        
+        <!-- Кнопка "Написать пост" -->
+        <button id="writePostBtn" class="floating-btn">
+            <i class="fas fa-pen"></i> Написать пост
+        </button>
+    </div>
+
+    <!-- Форма авторизации -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Авторизация</h2>
+            <form id="loginForm">
+                <div class="input-group">
+                    <input type="text" id="username" required>
+                    <label for="username">Имя пользователя</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" required>
+                    <label for="password">Пароль</label>
+                </div>
+                <button type="submit" class="submit-btn">Войти</button>
+                <p id="authError" class="error-message"></p>
+                <p class="auth-link">Нет аккаунта? <a href="#" id="registerLink">Зарегистрироваться</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Форма регистрации -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <div id="successMessage" class="success-message" style="display: none;">Успешно!</div>
+                <div class="input-group">
+                    <input type="text" id="regUsername" required>
+                    <label for="regUsername">Имя пользователя</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="regPassword" required>
+                    <label for="regPassword">Пароль</label>
+                </div>
+                <button type="submit" class="submit-btn">Зарегистрироваться</button>
+                <p id="regError" class="error-message"></p>
+                <p class="auth-link">Уже есть аккаунт? <a href="#" id="loginLink">Авторизация</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Форма создания поста -->
+    <div id="postModal" class="modal">
+        <div class="modal-content post-form">
+            <span class="close-btn">&times;</span>
+            <h2>Создание поста</h2>
+            <form id="createPostForm">
+                <div class="input-group">
+                    <input type="text" id="postTopic" required>
+                    <label for="postTopic">Тема</label>
+                </div>
+                <div class="input-group">
+                    <input type="date" id="postDate" required>
+                    <label for="postDate">Дата</label>
+                </div>
+                <div class="input-group">
+                    <textarea id="postText" rows="6" required></textarea>
+                    <label for="postText">Текст поста</label>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Опубликовать пост
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
